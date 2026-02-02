@@ -24,3 +24,7 @@
 3. Run analysis.py
 4. Run export_to_excel.py
 5. Open Tableau Dashboard
+
+# Bank-Loan-System-Analysis
+Data analysis of bank loan applications using Excel, Python, and SQL
+
