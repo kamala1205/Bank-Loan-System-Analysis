@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bank Loan Application</title>
+
+    <!-- Flask static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container fade-in">
+    <h2>🏦 Bank Loan Application</h2>
+
+    <form method="post" class="slide-up">
+
+        <div class="input-group">
+            <label>Customer Name</label>
+            <input type="text" name="name" placeholder="Enter name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Age</label>
+            <input type="number" name="age" placeholder="Enter age" required>
+        </div>
+
+        <div class="input-group">
+            <label>Monthly Income</label>
+            <input type="number" name="income" placeholder="Enter monthly income" required>
+        </div>
+
+        <div class="input-group">
+            <label>Credit Score</label>
+            <input type="number" name="credit_score" placeholder="Enter credit score" required>
+        </div>
+
+        <div class="input-group">
+            <label>Loan Amount</label>
+            <input type="number" name="loan_amount" placeholder="Enter loan amount" required>
+        </div>
+
+        <div class="input-group">
+            <label>Interest Rate (%)</label>
+            <input type="number" step="0.01" name="interest_rate" placeholder="e.g. 12.5" required>
+        </div>
+
+        <div class="input-group">
+            <label>Tenure (Years)</label>
+            <input type="number" name="tenure" placeholder="Enter tenure" required>
+        </div>
+
+        <div class="input-group">
+            <label>Loan Type</label>
+            <select name="loan_type" required>
+                <option value="">Select Loan Type</option>
+                <option value="Home">Home</option>
+                <option value="Car">Car</option>
+                <option value="Personal">Personal</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">
+            Apply for Loan
+        </button>
+    </form>
+
+    {% if result %}
+    <div class="result-card pop-in">
+        <h3>📊 Loan Result</h3>
+        <p><strong>Status:</strong> {{ result.status }}</p>
+        <p><strong>Risk Level:</strong> {{ result.risk }}</p>
+        <p><strong>Monthly EMI:</strong> ₹ {{ result.emi }}</p>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        © Bank Loan Management System
+    </div>
+</div>
+
+</body>
+</html>
